@@ -558,6 +558,17 @@ img {
     word-break: break-all;
 }
 
+.home-gallery-scroll,
+.home-scroll-zone {
+    appearance: none;
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+}
+
 .home-hero {
     align-items: stretch;
     display: flex;
