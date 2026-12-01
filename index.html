@@ -67,7 +67,9 @@
                         <div class="box-menu home-card">
                             <div class="img-container">
                                 <div class="motion-preview" aria-hidden="true">
-                                    <iframe src="https://player.vimeo.com/video/1057407025?h=7d254f66b7&amp;badge=0&amp;autopause=1&amp;controls=0&amp;loop=1&amp;muted=1&amp;title=0&amp;byline=0&amp;portrait=0" allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media" title="Ben Horvat promo preview" loading="lazy" tabindex="-1"></iframe>
+                                    <video class="motion-preview-video" poster="video/ben-horvat-cover.jpg" muted playsinline loop preload="metadata">
+                                        <source src="video/ben-horvat-promo-loop.mp4" type="video/mp4">
+                                    </video>
                                 </div>
                                 <div class="card-copy">
                                     <date>2022 -</date>
@@ -99,96 +101,23 @@
             </div>
             <a class="copyright">Design by Jiawei(Justin) Gee</a>
         </footer>
-                <script src="https://player.vimeo.com/api/player.js"></script>
                 <script>
                     (function () {
                         var preview = document.querySelector(".motion-preview");
                         if (!preview) return;
-                        var link = preview.closest("a");
-                        var player = new Vimeo.Player(preview.querySelector("iframe"));
-                        var isPointerOver = false;
-                        var isFocused = false;
-                        var isPreviewing = false;
-                        var isResetting = false;
-                        var previewDuration = 10;
-                        async function updateVideoAspectRatio() {
-                            try {
-                                var dimensions = await Promise.all([
-                                player.getVideoWidth(),
-                                player.getVideoHeight()
-                                ]);
-                                if (dimensions[0] > 0 && dimensions[1] > 0) {
-                                    preview.style.setProperty("--motion-video-ratio", dimensions[0] / dimensions[1]);
+                        var video = preview.querySelector("video");
+                        var observer = new IntersectionObserver(function (entries) {
+                            entries.forEach(function (entry) {
+                                if (entry.isIntersecting) {
+                                    video.play().catch(function (error) {
+                                        console.error("Could not play Motion card video:", error);
+                                    });
+                                } else {
+                                    video.pause();
                                 }
-                            } catch (error) {
-                                console.error("Could not size Motion card video:", error);
-                            }
-                        }
-                        async function startPreview() {
-                            if (isPreviewing) return;
-                            isPreviewing = true;
-                            try {
-                                await player.setMuted(true);
-                                await player.setLoop(true);
-                                if (isPreviewing) {
-                                    await player.play();
-                                }
-                            } catch (error) {
-                                isPreviewing = false;
-                                console.error("Could not preview Motion card video:", error);
-                            }
-                        }
-                        async function stopPreview() {
-                            if (isPointerOver || isFocused || !isPreviewing) return;
-                            isPreviewing = false;
-                            try {
-                                await player.pause();
-                                await player.setCurrentTime(0);
-                            } catch (error) {
-                                console.error("Could not stop Motion card preview:", error);
-                            }
-                        }
-                        async function restartPreview() {
-                            if (!isPreviewing || isResetting) return;
-                            isResetting = true;
-                            try {
-                                await player.pause();
-                                await player.setCurrentTime(0);
-                                if (isPreviewing) {
-                                    await player.play();
-                                }
-                            } catch (error) {
-                                console.error("Could not loop Motion card preview:", error);
-                            } finally {
-                                isResetting = false;
-                            }
-                        }
-                        player.on("loaded", updateVideoAspectRatio);
-                        player.ready().then(updateVideoAspectRatio).catch(function (error) {
-                            console.error("Could not initialize Motion card video sizing:", error);
-                        });
-                        player.on("timeupdate", function (data) {
-                            if (data.seconds >= previewDuration) {
-                                restartPreview();
-                            }
-                        });
-                        player.on("ended", restartPreview);
-                        link.addEventListener("pointerenter", function () {
-                            isPointerOver = true;
-                            startPreview();
-                        });
-                        link.addEventListener("pointerleave", function () {
-                            isPointerOver = false;
-                            stopPreview();
-                        });
-                        link.addEventListener("focus", function () {
-                            isFocused = true;
-                            startPreview();
-                        });
-                        link.addEventListener("blur", function () {
-                            isFocused = false;
-                            stopPreview();
-                        });
+                            });
+                        }, { threshold: 0.25 });
+                        observer.observe(preview);
                     })();
                 </script>
     </body>

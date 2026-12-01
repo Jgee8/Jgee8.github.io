@@ -305,7 +305,7 @@ a:any-link {
     padding: 0;
     position: relative;
     width: 100%;
-    margin: 5% 0% 5%;
+    margin: 1% 0% 1%;
 }
 
 .home-card .img-container {
@@ -970,34 +970,20 @@ footer {
     opacity: 1;
 }
 .motion-preview {
-    container-type: size;
     inset: 0;
     overflow: hidden;
     pointer-events: none;
     position: absolute;
-    --motion-video-ratio: 1;
 }
 
-.motion-preview iframe {
-    aspect-ratio: var(--motion-video-ratio);
+.motion-preview video {
     border: 0;
-    height: max(100cqh, calc(100cqw / var(--motion-video-ratio)));
-    left: 50%;
-    opacity: 1;
-    pointer-events: none;
-    position: absolute;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: max(100cqw, calc(100cqh * var(--motion-video-ratio)));
-}
-
-.motion-preview::after {
-    background: rgba(0, 0, 0, 0.5);
-    content: "";
+    height: 100%;
     inset: 0;
+    object-fit: cover;
     pointer-events: none;
     position: absolute;
-    z-index: 1;
+    width: 100%;
 }
 
 .home-card .card-copy {
@@ -1016,6 +1002,20 @@ footer {
     inset: 0;
     pointer-events: none;
     position: absolute;
+    width: 100%;
+}
+
+.video-frame:fullscreen {
+    background: #000;
+    border-radius: 0;
+    height: 100vh;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+}
+
+.video-frame:fullscreen iframe {
+    height: 100%;
     width: 100%;
 }
 
@@ -1047,8 +1047,10 @@ footer {
     display: flex;
     flex: 0 0 auto;
     font: inherit;
+    height: 32px;
     justify-content: center;
-    padding: 2px;
+    padding: 0;
+    width: 32px;
 }
 
 .video-control-button svg {
@@ -1075,13 +1077,23 @@ footer {
 
 .video-progress {
     appearance: none;
-    background: rgba(255, 255, 255, 0.45);
+    background: transparent;
     cursor: pointer;
     flex: 1 1 auto;
     font: inherit;
-    height: 2px;
+    height: 24px;
     margin: 0;
     min-width: 0;
+}
+
+.video-progress::-webkit-slider-runnable-track {
+    background: rgba(255, 255, 255, 0.45);
+    height: 2px;
+}
+
+.video-progress::-moz-range-track {
+    background: rgba(255, 255, 255, 0.45);
+    height: 2px;
 }
 
 .video-progress::-webkit-slider-thumb {

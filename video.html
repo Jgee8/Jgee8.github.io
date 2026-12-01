@@ -179,9 +179,13 @@
                     });
                     fullscreenButton.addEventListener("click", async function () {
                         try {
-                            await frame.requestFullscreen();
+                            if (document.fullscreenElement === frame) {
+                                await document.exitFullscreen();
+                            } else {
+                                await frame.requestFullscreen();
+                            }
                         } catch (error) {
-                            console.error("Could not enter fullscreen:", error);
+                            console.error("Could not toggle fullscreen:", error);
                         }
                     });
                     document.addEventListener("fullscreenchange", function () {
