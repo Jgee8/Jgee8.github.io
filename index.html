@@ -19,7 +19,7 @@
         </nav>
         <main class="home-hero">
             <div class="homemenu">
-                <h1>Jiawei Gee, <button class="home-gallery-scroll" type="button"><outline>Designer</outline></button>, <a href="photography.html"><outline>Photographer</outline>,</a> Cinephile.</h1>
+                <h1>Jiawei Gee, <a class="home-gallery-scroll" href="#Gallery"><outline>Designer</outline></a>, <a href="photography.html"><outline>Photographer</outline>,</a> Cinephile.</h1>
             </div>
         </main>
         <button class="home-scroll-zone" type="button" aria-label="Scroll to gallery" tabindex="-1">
@@ -32,7 +32,8 @@
                 var scrollZone = document.querySelector(".home-scroll-zone");
 
                 document.querySelectorAll(".home-gallery-scroll, .home-scroll-zone").forEach(function (button) {
-                    button.addEventListener("click", function () {
+                    button.addEventListener("click", function (event) {
+                        event.preventDefault();
                         document.getElementById("Gallery").scrollIntoView();
                     });
                 });
